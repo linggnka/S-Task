@@ -8,19 +8,29 @@ class Kedatangan_m extends CI_Model {
     private $table4 = "kedatangan";
     private $table5 = "hasil_tangkap";
 
-    public function getById_out($id_out) 
+    public function getInputbyId_in($id_kapal) 
     {
-        return $this->db->query("SELECT * FROM keberangkatan JOIN kapal ON keberangkatan.id_kapal = kapal.id_kapal WHERE id_out=$id_out")->row();
+        return $this->db->query("SELECT * FROM kapal WHERE id_kapal=$id_kapal")->row();
     }
 
-    public function get_hasil($id_out) 
+    public function getInputIkan($id_kapal) 
     {
-        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal WHERE id_out=$id_out" )->result_array();
+        return $this->db->query("SELECT * FROM kedatangan JOIN kapal ON kedatangan.id_kapal = kapal.id_kapal WHERE kapal.id_kapal=$id_kapal")->row();
     }
 
-    public function get_namakapal($id_out) 
+    public function getById_inIkan($id_in) 
     {
-        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal JOIN kedatangan ON hasil_tangkap.id_out = kedatangan.id_out WHERE kedatangan.id_out=$id_out")->row();
+        return $this->db->query("SELECT * FROM kedatangan JOIN kapal ON kedatangan.id_kapal = kapal.id_kapal WHERE kedatangan.id_in=$id_in")->row();
+    }
+
+    public function get_hasil($id_in) 
+    {
+        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal WHERE id_in=$id_in" )->result_array();
+    }
+
+    public function get_namakapal($id_in) 
+    {
+        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal JOIN kedatangan ON hasil_tangkap.id_in = kedatangan.id_in WHERE kedatangan.id_in=$id_in")->row();
     }
 
     public function join($table, $tbljoin, $join) 
@@ -34,9 +44,9 @@ class Kedatangan_m extends CI_Model {
         return $this->db->insert($this->table4, $data);
     }
 
-    public function update_status($data2, $id_out) 
+    public function update_status($data2, $id_in) 
     {
-        return $this->db->update($this->table, $data2, array('id_out' => $id_out));
+        return $this->db->update($this->table4, $data2, array('id_in' => $id_in));
     }
 
     public function delete($id) 
@@ -46,7 +56,12 @@ class Kedatangan_m extends CI_Model {
 
     public function delete2($id) 
     {
-        return $this->db->delete($this->table5, array('id_out' => $id));
+        return $this->db->delete($this->table5, array('id_in' => $id));
+    }
+
+    public function delete_dataout($id) 
+    {
+        return $this->db->delete($this->table, array('id_out' => $id));
     }
 
     public function delete_produksi($id) 
@@ -81,13 +96,19 @@ class Kedatangan_m extends CI_Model {
 
     public function filterbytanggal($tanggalawal_out, $tanggalakhir_out) 
     {
-        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal JOIN keberangkatan ON hasil_tangkap.id_out = keberangkatan.id_out JOIN kedatangan ON keberangkatan.id_out = kedatangan.id_out WHERE keberangkatan.tanggal_out BETWEEN '$tanggalawal_out' AND '$tanggalakhir_out' ORDER BY keberangkatan.tanggal_out ASC ")->result_array();
+        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal JOIN kedatangan ON kedatangan.id_in = hasil_tangkap.id_in JOIN keberangkatan ON keberangkatan.id_in = kedatangan.id_in WHERE keberangkatan.tanggal_out BETWEEN '$tanggalawal_out' AND '$tanggalakhir_out' ORDER BY keberangkatan.tanggal_out ASC ")->result_array();
+    }
+
+    public function getdataproduksi() 
+    {
+        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal JOIN kedatangan ON kedatangan.id_in = hasil_tangkap.id_in JOIN keberangkatan ON keberangkatan.id_in = kedatangan.id_in ORDER BY keberangkatan.tanggal_out ASC ");
     }
 
     public function getdataproduksi2($tanggalawal_out, $tanggalakhir_out) 
     {
-        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal JOIN keberangkatan ON hasil_tangkap.id_out = keberangkatan.id_out JOIN kedatangan ON keberangkatan.id_out = kedatangan.id_out WHERE keberangkatan.tanggal_out BETWEEN '$tanggalawal_out' AND '$tanggalakhir_out' ORDER BY keberangkatan.tanggal_out ASC ");
+        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal JOIN kedatangan ON kedatangan.id_in = hasil_tangkap.id_in JOIN keberangkatan ON keberangkatan.id_in = kedatangan.id_in WHERE keberangkatan.tanggal_out BETWEEN '$tanggalawal_out' AND '$tanggalakhir_out' ORDER BY keberangkatan.tanggal_out ASC ");
     }
+
     public function get_kedatangan($id_kapal) 
     {
         return $this->db->query("SELECT * FROM kedatangan JOIN kapal ON kedatangan.id_kapal = kapal.id_kapal WHERE kedatangan.id_kapal=$id_kapal ORDER BY kedatangan.id_in ASC" )->result_array();
@@ -123,32 +144,24 @@ class Kedatangan_m extends CI_Model {
         return $this->db->query("SELECT DISTINCT kondisi_ikan FROM hasil_tangkap ORDER BY kondisi_ikan ASC")->result();
     }
 
-    function countallkedatanganaktif()
-    {         
-        return $this->db->query("SELECT * FROM keberangkatan JOIN kapal ON keberangkatan.id_kapal = kapal.id_kapal WHERE kondisi='Aktif' AND status='Belum'")->num_rows();
-    }
-
     function getKapal_keberangkatan($limit, $start) 
     {         
         $this->db->select('*');
-        $this->db->from('keberangkatan');
-        $this->db->join('kapal', 'kapal.id_kapal = keberangkatan.id_kapal');
+        $this->db->from('kedatangan');
+        $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
         $this->db->where('kondisi', 'Aktif');
-        $this->db->where('status', 'Belum');
+        // $this->db->where('status_keberangkatan', 'Belum');
         $this->db->order_by("nama_kapal", "ASC");
         $this->db->limit($limit, $start);
         
         return $this->db->get();
     }
 
-    // Select total records
     public function getrecordCount($key = '') 
     {
         $this->db->select('count(*) as allcount');
-        $this->db->from('keberangkatan');
-        $this->db->join('kapal', 'kapal.id_kapal = keberangkatan.id_kapal');
+        $this->db->from('kapal');
         $this->db->where('kondisi', 'Aktif');
-        $this->db->where('status', 'Belum');
     
         if($key != ''){
         $this->db->like('nama_kapal', $key);
@@ -161,14 +174,11 @@ class Kedatangan_m extends CI_Model {
         return $result[0]['allcount'];
     }
 
-    // Fetch records
     public function getData($rowno,$rowperpage,$key="") 
     { 
         $this->db->select('*');
-        $this->db->from('keberangkatan');
-        $this->db->join('kapal', 'kapal.id_kapal = keberangkatan.id_kapal');
+        $this->db->from('kapal');
         $this->db->where('kondisi', 'Aktif');
-        $this->db->where('status', 'Belum');
         $this->db->order_by("nama_kapal", "ASC");
     
         if($key != ''){
@@ -184,7 +194,7 @@ class Kedatangan_m extends CI_Model {
 
     function countadatainaktif()
     {        
-        return $this->db->query("SELECT * FROM kedatangan JOIN kapal ON kedatangan.id_kapal = kapal.id_kapal JOIN keberangkatan ON kedatangan.id_out = keberangkatan.id_out WHERE kapal.kondisi='Aktif' AND status='Sudah'")->num_rows();
+        return $this->db->query("SELECT * FROM kedatangan JOIN kapal ON kedatangan.id_kapal = kapal.id_kapal WHERE kapal.kondisi='Aktif'")->num_rows();
     }
 
     function getdatain($limit, $start)
@@ -192,9 +202,7 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('*');
         $this->db->from('kedatangan');
         $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = kedatangan.id_out');
         $this->db->where('kondisi', 'Aktif');
-        $this->db->where('status', 'Sudah');
         $this->db->order_by("tanggal_in", "ASC");
         $this->db->limit($limit, $start);
         
@@ -206,9 +214,7 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('count(*) as allcount');
         $this->db->from('kedatangan');
         $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = kedatangan.id_out');
         $this->db->where('kondisi', 'Aktif');
-        $this->db->where('status', 'Sudah');
      
         if($key != ''){
           $this->db->like('nama_kapal', $key);
@@ -221,15 +227,50 @@ class Kedatangan_m extends CI_Model {
         return $result[0]['allcount'];
     }
 
+    public function getrecordCountkedatangan($key = '') 
+    {
+        $this->db->select('count(*) as allcount');
+        $this->db->from('kedatangan');
+        $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
+        $this->db->where('kondisi', 'Aktif');
+        $this->db->where('status_keberangkatan', 'Belum');
+     
+        if($key != ''){
+          $this->db->like('nama_kapal', $key);
+        }
+    
+        $query = $this->db->get();
+        $result = $query->result_array();
+     
+        return $result[0]['allcount'];
+    }
+
+    public function getDataSearchkedatangan($rowno,$rowperpage,$key="") 
+    { 
+        $this->db->select('*');
+        $this->db->from('kedatangan');
+        $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
+        $this->db->where('kondisi', 'Aktif');
+        $this->db->where('status_keberangkatan', 'Belum');
+        $this->db->order_by("nama_kapal", "ASC");
+    
+        if($key != ''){
+          $this->db->like('nama_kapal', $key);
+        }
+    
+        $this->db->limit($rowperpage, $rowno); 
+        $query = $this->db->get();
+     
+        return $query->result_array();
+    }
+
 
     public function getDataSearchdatain($rowno,$rowperpage,$key="") 
     { 
         $this->db->select('*');
         $this->db->from('kedatangan');
         $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = kedatangan.id_out');
         $this->db->where('kondisi', 'Aktif');
-        $this->db->where('status', 'Sudah');
         $this->db->order_by("nama_kapal", "ASC");
     
         if($key != ''){
@@ -248,7 +289,6 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('count(*) as allcount');
         $this->db->from('kedatangan');
         $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = kedatangan.id_out');
         $this->db->where('kondisi', 'Aktif');
      
         if($filter_text != ''){
@@ -266,7 +306,6 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('*');
         $this->db->from('kedatangan');
         $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = kedatangan.id_out');
         $this->db->where('kondisi', 'Aktif');
         $this->db->order_by("nama_kapal", "ASC");
     
@@ -285,7 +324,6 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('count(*) as allcount');
         $this->db->from('kedatangan');
         $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = kedatangan.id_out');
         $this->db->where('kondisi', 'Aktif');
      
         if($filter_text != ''){
@@ -304,7 +342,6 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('*');
         $this->db->from('kedatangan');
         $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = kedatangan.id_out');
         $this->db->where('kondisi', 'Aktif');
         $this->db->order_by("nama_kapal", "ASC");
     
@@ -320,7 +357,7 @@ class Kedatangan_m extends CI_Model {
 
     function countallhasil()
     {   
-        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal JOIN keberangkatan ON hasil_tangkap.id_out = keberangkatan.id_out JOIN kedatangan ON keberangkatan.id_out = kedatangan.id_out")->num_rows();
+        return $this->db->query("SELECT * FROM hasil_tangkap JOIN kapal ON hasil_tangkap.id_kapal = kapal.id_kapal JOIN kedatangan ON kedatangan.id_in = hasil_tangkap.id_in JOIN keberangkatan ON keberangkatan.id_in = kedatangan.id_in")->num_rows();
     }
 
     function gethasiltangkap($limit, $start) 
@@ -328,8 +365,8 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('*');
         $this->db->from('hasil_tangkap');
         $this->db->join('kapal', 'kapal.id_kapal = hasil_tangkap.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = hasil_tangkap.id_out');
-        $this->db->join('kedatangan', 'kedatangan.id_out = keberangkatan.id_out');
+        $this->db->join('kedatangan', 'kedatangan.id_in = hasil_tangkap.id_in');
+        $this->db->join('keberangkatan', 'kedatangan.id_in = keberangkatan.id_in');
         $this->db->order_by("nama_kapal", "ASC");
         $this->db->limit($limit, $start);
         
@@ -341,8 +378,8 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('count(*) as allcount');
         $this->db->from('hasil_tangkap');
         $this->db->join('kapal', 'kapal.id_kapal = hasil_tangkap.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = hasil_tangkap.id_out');
-        $this->db->join('kedatangan', 'keberangkatan.id_out = kedatangan.id_out');
+        $this->db->join('kedatangan', 'kedatangan.id_in = hasil_tangkap.id_in');
+        $this->db->join('keberangkatan', 'keberangkatan.id_in = kedatangan.id_in');
      
         if($key != ''){
           $this->db->like('nama_kapal', $key);
@@ -360,8 +397,8 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('*');
         $this->db->from('hasil_tangkap');
         $this->db->join('kapal', 'kapal.id_kapal = hasil_tangkap.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = hasil_tangkap.id_out');
-        $this->db->join('kedatangan', 'keberangkatan.id_out = kedatangan.id_out');
+        $this->db->join('kedatangan', 'kedatangan.id_in = hasil_tangkap.id_in');
+        $this->db->join('keberangkatan', 'keberangkatan.id_in = kedatangan.id_in');
         $this->db->order_by("nama_kapal", "ASC");
     
         if($key != ''){
@@ -380,8 +417,8 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('count(*) as allcount');
         $this->db->from('hasil_tangkap');
         $this->db->join('kapal', 'kapal.id_kapal = hasil_tangkap.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = hasil_tangkap.id_out');
-        $this->db->join('kedatangan', 'kedatangan.id_out = keberangkatan.id_out');
+        $this->db->join('kedatangan', 'kedatangan.id_in = hasil_tangkap.id_in');
+        $this->db->join('keberangkatan', 'kedatangan.id_in = keberangkatan.id_in');
      
         if($filter_text != ''){
           $this->db->where('jenis_ikan', $filter_text);
@@ -398,8 +435,8 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('*');
         $this->db->from('hasil_tangkap');
         $this->db->join('kapal', 'kapal.id_kapal = hasil_tangkap.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = hasil_tangkap.id_out');
-        $this->db->join('kedatangan', 'kedatangan.id_out = keberangkatan.id_out');
+        $this->db->join('kedatangan', 'kedatangan.id_in = hasil_tangkap.id_in');
+        $this->db->join('keberangkatan', 'kedatangan.id_in = keberangkatan.id_in');
         $this->db->order_by("nama_kapal", "ASC");
     
         if($filter_text != ''){
@@ -417,8 +454,8 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('count(*) as allcount');
         $this->db->from('hasil_tangkap');
         $this->db->join('kapal', 'kapal.id_kapal = hasil_tangkap.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = hasil_tangkap.id_out');
-        $this->db->join('kedatangan', 'kedatangan.id_out = keberangkatan.id_out');
+        $this->db->join('kedatangan', 'kedatangan.id_in = hasil_tangkap.id_in');
+        $this->db->join('keberangkatan', 'kedatangan.id_in = keberangkatan.id_in');
      
         if($filter_text != ''){
           $this->db->where('kondisi_ikan', $filter_text);
@@ -435,8 +472,8 @@ class Kedatangan_m extends CI_Model {
         $this->db->select('*');
         $this->db->from('hasil_tangkap');
         $this->db->join('kapal', 'kapal.id_kapal = hasil_tangkap.id_kapal');
-        $this->db->join('keberangkatan', 'keberangkatan.id_out = hasil_tangkap.id_out');
-        $this->db->join('kedatangan', 'kedatangan.id_out = keberangkatan.id_out');
+        $this->db->join('kedatangan', 'kedatangan.id_in = hasil_tangkap.id_in');
+        $this->db->join('keberangkatan', 'kedatangan.id_in = keberangkatan.id_in');
         $this->db->order_by("nama_kapal", "ASC");
     
         if($filter_text != ''){

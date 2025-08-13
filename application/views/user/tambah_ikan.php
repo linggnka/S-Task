@@ -160,8 +160,8 @@
 										<div class="row border-bottom">
 											<div class="card-profile-image mt-0">
 												<div class="d-flex flex-row">
-													<input type="text" name="id_out" id="" class="form-control text-center border-0 m-0 p-0 opacity-0" style="pointer-events: none;" placeholder="" value="<?php echo $hasil->id_out; ?>">
-													<input type="text" name="id_kapal" id="" lass="form-control text-center border-0 m-0 p-0 opacity-0" style="pointer-events: none;" placeholder="" value="<?php echo $hasil->id_kapal; ?>">
+													<input type="text" name="id_in" id="" class="form-control text-center border-0 m-0 p-0 opacity-0" style="pointer-events: none;" placeholder="" value="<?php echo $hasil->id_in; ?>">
+													<input type="text" name="id_kapal" id="" class="form-control text-center border-0 m-0 p-0 opacity-0" style="pointer-events: none;" placeholder="" value="<?php echo $hasil->id_kapal; ?>">
 												</div>
 												<div class="mb-4">
 													<div class="">
@@ -169,7 +169,7 @@
 															Nama Pemilik / Perusahaan : <?php echo $hasil->nama_pemilik; ?>
 														</p>
 														<p class=" text-secondary text-xs font-weight-bolder">
-															Tanggal Keberangkatan : <?php echo $hasil->tanggal_out; ?><?php echo $hasil->waktu_out; ?>
+															Tanggal Kedatangan : <?php echo $hasil->tanggal_in; ?><?php echo $hasil->waktu_in; ?>
 														</p>
 													</div>
 												</div>
@@ -302,7 +302,6 @@
 
 	<!-- Github buttons -->
 	<script async defer src="https://buttons.github.io/buttons.js"></script>
-	<!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
 	<script src="<?= base_url(); ?>assets/js/soft-ui-dashboard.min.js?v=1.0.3"></script>
 </body>
 

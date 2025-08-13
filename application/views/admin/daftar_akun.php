@@ -36,7 +36,7 @@
 					<a class="nav-link active" href="<?= base_url(); ?>home_admin">
 						<div
 							class="icon icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-							<i class="fas fa-folder-plus" style="color:#fff"></i>
+							<i class="fas fa-user-plus" style="color:#fff"></i>
 						</div>
 						<span class="nav-link-text ms-1">Pendaftaran Akun</span>
 					</a>
@@ -47,20 +47,20 @@
 				<li class="nav-item">
 					<div class="nav-link navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbaruser" aria-controls="navbaruser" aria-expanded="false" aria-label="Toggle navigation">
 						<div class="icon icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-							<i class="fas fa-folder" style="color:#457B9D"></i>
+							<i class="fas fa-users" style="color:#457B9D"></i>
 						</div>
 						<span class="nav-link-text ms-1">Data Akun</span>
 					</div>
 					<div class="collapse ms-5" id="navbaruser">
 						<a class="nav-link" href="<?= base_url(); ?>data_user">
 							<div class="icon icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-								<i class="fas fa-arrow-alt-circle-up" style="color:#457B9D"></i>
+								<i class="fas fa-user-edit" style="color:#457B9D"></i>
 							</div>
 							<span class="nav-link-text ms-1">User</span>
 						</a>
 						<a class="nav-link" href="<?= base_url(); ?>data_admin">
 							<div class="icon icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-								<i class="fas fa-arrow-alt-circle-down" style="color:#457B9D"></i>
+								<i class="fas fa-user-cog" style="color:#457B9D"></i>
 							</div>
 							<span class="nav-link-text ms-1">Admin</span>
 						</a>
@@ -76,13 +76,13 @@
 					<div class="collapse ms-5" id="navbarkapal">
 						<a class="nav-link" href="<?= base_url(); ?>admin/datakapal_admin">
 							<div class="icon icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-								<i class="fas fa-arrow-alt-circle-up" style="color:#457B9D"></i>
+								<i class="fas fa-check-circle" style="color:#457B9D"></i>
 							</div>
 							<span class="nav-link-text ms-1">Aktif</span>
 						</a>
 						<a class="nav-link" href="<?= base_url(); ?>admin/datakapal_admin2">
 							<div class="icon icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-								<i class="fas fa-arrow-alt-circle-down" style="color:#457B9D"></i>
+								<i class="fas fa-times-circle" style="color:#457B9D"></i>
 							</div>
 							<span class="nav-link-text ms-1">Non Aktif</span>
 						</a>
@@ -114,7 +114,7 @@
 						</a>
 					</li>
 					<li class="nav-item d-flex align-items-center">
-						<a href="logout" class="nav-link text-body font-weight-bold px-0">
+						<a href="<?= base_url(); ?>logout" class="nav-link text-body font-weight-bold px-0">
 							<i class="fas fa-sign-out-alt me-sm-1"></i>
 							<span class="d-sm-inline d-none me-3">Logout</span>
 						</a>
@@ -216,7 +216,6 @@
 	</script>
 	<!-- Github buttons -->
 	<script async defer src="https://buttons.github.io/buttons.js"></script>
-	<!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
 	<script src="assets/js/soft-ui-dashboard.min.js?v=1.0.3"></script>
 </body>
 

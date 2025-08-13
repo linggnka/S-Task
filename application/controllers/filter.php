@@ -12,16 +12,30 @@ Class Filter extends CI_Controller {
     $this->load->helper(array('form', 'url'));
 	}
 
+  // public function tanggalfilter()
+  // {
+  //   $tanggalawal_out = $this->input->post("tanggalawal_out");
+  //   $tanggalakhir_out = $this->input->post("tanggalakhir_out");
+
+  //   $data['awal'] =$tanggalawal_out;
+  //   $data['akhir'] =$tanggalakhir_out;
+  //   $data['jenis_ikan'] = $this->Kedatangan_m->dataproduksi_getjenisikan();
+  //   $data['kondisi_ikan'] = $this->Kedatangan_m->dataproduksi_getkondisiikan();
+  //   $data['datafilter'] = $this->Kedatangan_m->filterbytanggal($tanggalawal_out, $tanggalakhir_out);
+
+  //   $this->load->view('sort&filter/filter_ikan', $data);
+  // }
+
   public function tanggalfilter()
   {
-    $tanggalawal_out = $this->input->post("tanggalawal_out");
-    $tanggalakhir_out = $this->input->post("tanggalakhir_out");
+    $tanggalawal_in = $this->input->post("tanggalawal_in");
+    $tanggalakhir_in = $this->input->post("tanggalakhir_in");
 
-    $data['awal'] =$tanggalawal_out;
-    $data['akhir'] =$tanggalakhir_out;
+    $data['awal'] =$tanggalawal_in;
+    $data['akhir'] =$tanggalakhir_in;
     $data['jenis_ikan'] = $this->Kedatangan_m->dataproduksi_getjenisikan();
     $data['kondisi_ikan'] = $this->Kedatangan_m->dataproduksi_getkondisiikan();
-    $data['datafilter'] = $this->Kedatangan_m->filterbytanggal($tanggalawal_out, $tanggalakhir_out);
+    $data['datafilter'] = $this->Kedatangan_m->filterbytanggal($tanggalawal_in, $tanggalakhir_in);
 
     $this->load->view('sort&filter/filter_ikan', $data);
   }
@@ -340,16 +354,6 @@ Class Filter extends CI_Controller {
     $this->load->view('sort&filter/filter_in_jenisikan', $data);
   }
 
-  //   public function filter_in_jenisikan() {
-  //     $jenis_ikan = $this->input->post("jenis_ikan");
-  //     $kondisi_ikan = $this->input->post("kondisi_ikan");
-
-  //     $data['jenis_ikan'] = $this->Kedatangan_m->dataproduksi_getjenisikan();
-  //     $data['kondisi_ikan'] = $this->Kedatangan_m->dataproduksi_getkondisiikan();
-  //     $data['datafilter'] = $this->Kedatangan_m->filterbyjenisikan($jenis_ikan);
-  //     $this->load->view('sort&filter/filter_in_jenisikan', $data);
-  // }
-
   public function filter_in_kondisiikan($rowno=0) 
   {
     // Search text
@@ -427,18 +431,6 @@ Class Filter extends CI_Controller {
     $data['kondisi_ikan'] = $this->Kedatangan_m->dataproduksi_getkondisiikan();
     $this->load->view('sort&filter/filter_in_kondisiikan', $data);
   }
-
-
-    // public function filter_in_kondisiikan() {
-
-    //     $jenis_ikan = $this->input->post("jenis_ikan");
-    //     $kondisi_ikan = $this->input->post("kondisi_ikan");
-
-    //     $data['jenis_ikan'] = $this->Kedatangan_m->dataproduksi_getjenisikan();
-    //     $data['kondisi_ikan'] = $this->Kedatangan_m->dataproduksi_getkondisiikan();
-    //     $data['datafilter'] = $this->Kedatangan_m->filterbykondisiikan($kondisi_ikan);
-    //     $this->load->view('sort&filter/filter_in_kondisiikan', $data);
-    // }
 
   public function filter_in_lokasi($rowno=0) 
   {

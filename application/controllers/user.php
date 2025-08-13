@@ -32,7 +32,7 @@ Class User extends CI_Controller {
 
         //config
         $config['base_url'] = base_url('user/keberangkatan');
-        $config['total_rows'] = $this->Kapal_Model->countallKapalaktif();
+        $config['total_rows'] = $this->Keberangkatan_m->countallkedatangan();
         $config['per_page'] = 10;
         // var_dump($config['total_rows']); die;
 
@@ -68,18 +68,18 @@ Class User extends CI_Controller {
         $this->pagination->initialize($config);
 
         $data['start']= $this->uri->segment(3);   
-        $data['datakapal_user'] = $this->Kapal_Model->getKapal_aktif($config['per_page'], $data['start'])->result_array();
+        $data['datakapal_user'] = $this->Keberangkatan_m->getKapal_kedatangan($config['per_page'], $data['start'])->result_array();
 
         $this->load->view('fitur/keberangkatan', $data);
     }
 
     //menampilkan halaman view inputberangkat
-    public function inputberangkat($id_kapal) 
+    public function inputberangkat($id_in) 
     {
         //echo "<pre>";
         //print_r($id_kapal);
         //echo "</pre>";
-        $data['kapal'] = $this->Kapal_Model->getById_Kapal($id_kapal);
+        $data['kapal'] = $this->Keberangkatan_m->getById_in($id_in);
         $this->load->view ('fitur/inputberangkat', $data);
     }
 
@@ -90,7 +90,7 @@ Class User extends CI_Controller {
 
         //config
         $config['base_url'] = base_url('user/kedatangan');
-        $config['total_rows'] = $this->Kedatangan_m->countallkedatanganaktif();
+        $config['total_rows'] = $this->Kapal_Model->countallKapalaktif();
         $config['per_page'] = 10;
         //var_dump($config['total_rows']); die;
 
@@ -126,17 +126,17 @@ Class User extends CI_Controller {
         $this->pagination->initialize($config);
 
         $data['start']= $this->uri->segment(3);   
-        $data['keberangkatan'] = $this->Kedatangan_m->getKapal_keberangkatan($config['per_page'], $data['start'])->result_array();
+        $data['keberangkatan'] = $this->Kapal_Model->getKapal_aktif($config['per_page'], $data['start'])->result_array();
 
         $this->load->view('fitur/kedatangan', $data);
     }
 
-    public function inputdatang($id_out) 
+    public function inputdatang($id_kapal) 
     {
         //echo "<pre>";
         //print_r($id_kapal);
         //echo "</pre>";
-        $data['berangkat'] = $this->Kedatangan_m->getById_out($id_out);
+        $data['berangkat'] = $this->Kedatangan_m->getInputbyId_in($id_kapal);
         $this->load->view ('fitur/inputdatang', $data);
     }
 
@@ -155,9 +155,9 @@ Class User extends CI_Controller {
         $alat_tangkap = $this->input->post("alat_tangkap");
         $alat_tangkap2 = $this->input->post("alat_tangkap2");
         $alat_bantu_tangkap = $this->input->post("alat_bantu_tangkap");
-        $jenis_kapal = $this->input->post("jenis_kapal");
+        $status_mesin_kapal = $this->input->post("status_mesin_kapal");
         $panjang_kapal = $this->input->post("panjang_kapal");
-        $status_kapal = $this->input->post("status_kapal");
+        $jenis_kapal = $this->input->post("jenis_kapal");
         $mesin_utama = $this->input->post("mesin_utama");
         $tanda_selar = $this->input->post("tanda_selar");
         $jenis_izin = $this->input->post("jenis_izin");
@@ -178,9 +178,9 @@ Class User extends CI_Controller {
             "alat_tangkap" => $alat_tangkap,
             "alat_tangkap2" => $alat_tangkap2,
             "alat_bantu_tangkap" => $alat_bantu_tangkap,
-            "jenis_kapal" => $jenis_kapal,
+            "status_mesin_kapal" => $status_mesin_kapal,
             "panjang_kapal" => $panjang_kapal,
-            "status_kapal" => $status_kapal,
+            "jenis_kapal" => $jenis_kapal,
             "mesin_utama" => $mesin_utama,
             "tanda_selar" => $tanda_selar,
             "jenis_izin" => $jenis_izin,
@@ -340,8 +340,8 @@ Class User extends CI_Controller {
         $nama_nahkoda = $this->input->post("nama_nahkoda");
         $abk = $this->input->post("abk");
         $alat_bantu_tangkap = $this->input->post("alat_bantu_tangkap");
+        $status_mesin_kapal = $this->input->post("status_mesin_kapal");
         $jenis_kapal = $this->input->post("jenis_kapal");
-        $status_kapal = $this->input->post("status_kapal");
         $panjang_kapal = $this->input->post("panjang_kapal");
         $mesin_utama = $this->input->post("mesin_utama");
         $tanda_selar = $this->input->post("tanda_selar");
@@ -372,8 +372,8 @@ Class User extends CI_Controller {
             "alat_tangkap" => $alat_tangkap,
             "alat_tangkap2" => $alat_tangkap2,
             "alat_bantu_tangkap" => $alat_bantu_tangkap,
+            "status_mesin_kapal" => $status_mesin_kapal,
             "jenis_kapal" => $jenis_kapal,
-            "status_kapal" => $status_kapal,
             "panjang_kapal" => $panjang_kapal,
             "mesin_utama" => $mesin_utama,
             "tanda_selar" => $tanda_selar,
@@ -401,74 +401,6 @@ Class User extends CI_Controller {
     
         $this->load->view('user/edit_kapal');
     }
-
-    // public function aksi_edit()
-    // {
-    //     $id_kapal = $this->input->post("id_kapal");
-    //     $nama_kapal = $this->input->post("nama_kapal");
-    //     $gt = $this->input->post("gt");
-    //     $kelompok_gt = $this->input->post("kelompok_gt");
-    //     $tanggal_daftar = $this->input->post("tanggal_daftar");
-    //     $waktu_daftar = $this->input->post("waktu_daftar");
-    //     $nama_pemilik = $this->input->post("nama_pemilik");
-    //     $no_hp_pemilik = $this->input->post("no_hp_pemilik");
-    //     $nama_nahkoda = $this->input->post("nama_nahkoda");
-    //     $abk = $this->input->post("abk");
-    //     $alat_tangkap = $this->input->post("alat_tangkap");
-    //     $alat_tangkap2 = $this->input->post("alat_tangkap2");
-    //     $alat_bantu_tangkap = $this->input->post("alat_bantu_tangkap");
-    //     $jenis_kapal = $this->input->post("jenis_kapal");
-    //     $status_kapal = $this->input->post("status_kapal");
-    //     $panjang_kapal = $this->input->post("panjang_kapal");
-    //     $mesin_utama = $this->input->post("mesin_utama");
-    //     $tanda_selar = $this->input->post("tanda_selar");
-    //     $jenis_izin = $this->input->post("jenis_izin");
-    //     $izin_WPP = $this->input->post("izin_WPP");
-    //     $izin_PP = $this->input->post("izin_PP");
-    //     $izin_AT = $this->input->post("izin_AT");
-
-    //     $data = [
-    //         "nama_kapal" => $nama_kapal,
-    //         "gt" => $gt,
-    //         "kelompok_gt" => $kelompok_gt,
-    //         "tanggal_daftar" => $tanggal_daftar,
-    //         "waktu_daftar" => $waktu_daftar,
-    //         "nama_pemilik" => $nama_pemilik,
-    //         "no_hp_pemilik" => $no_hp_pemilik,
-    //         "nama_nahkoda" => $nama_nahkoda,
-    //         "abk" => $abk,
-    //         "alat_tangkap" => $alat_tangkap,
-    //         "alat_tangkap2" => $alat_tangkap2,
-    //         "alat_bantu_tangkap" => $alat_bantu_tangkap,
-    //         "jenis_kapal" => $jenis_kapal,
-    //         "status_kapal" => $status_kapal,
-    //         "panjang_kapal" => $panjang_kapal,
-    //         "mesin_utama" => $mesin_utama,
-    //         "tanda_selar" => $tanda_selar,
-    //         "jenis_izin" => $jenis_izin,
-    //         "izin_WPP" => $izin_WPP,
-    //         "izin_PP" => $izin_PP,
-    //         "izin_AT" => $izin_AT
-    //         ];
-            
-    //     if($this->Kapal_Model->update($data, $id_kapal) == 1)
-    //     {
-    //         echo"
-    //         <script>
-    //             alert('Data berhasil diubah');
-    //             document.location.href = '../user/datakapal_user';
-    //         </script>";
-    //     }
-    //     else {
-    //         echo"
-    //         <script>
-    //             alert('Data gagal diubah');
-    //             document.location.href = '../user/datakapal_user';
-    //         </script>";
-    //     }
-    
-    //     $this->load->view('user/edit_kapal');
-    // }
 
     public function hapus_kapal($id_kapal)
 	{ 
@@ -503,7 +435,7 @@ Class User extends CI_Controller {
 
         //config
         $config['base_url'] = base_url('user/dataout');
-        $config['total_rows'] = $this->Kapal_Model->countallKapalaktifjoin();
+        $config['total_rows'] = $this->Keberangkatan_m->countallDataKeberangkatan();
         $config['per_page'] = 10;
         // var_dump($config['total_rows']); die;
 
@@ -539,7 +471,7 @@ Class User extends CI_Controller {
         $this->pagination->initialize($config);
 
         $data['start']= $this->uri->segment(3);   
-        $data['keberangkatan'] = $this->Kapal_Model->getKapal_aktifjoin($config['per_page'], $data['start'])->result_array();
+        $data['keberangkatan'] = $this->Keberangkatan_m->getDataKeberangkatan($config['per_page'], $data['start'])->result_array();
 
         $data['lokasi'] = $this->Keberangkatan_m->dataout_getlokasi();
         $data['alat_tangkap'] = $this->Keberangkatan_m->dataout_alattangkap();
@@ -561,6 +493,7 @@ Class User extends CI_Controller {
 		$tanggal_out = $this->input->post("tanggal_out");
         $waktu_out = $this->input->post("waktu_out");
         $no_SPB = $this->input->post("no_SPB");
+        $no_STBLKK = $this->input->post("no_STBLKK");
         $tujuan_berangkat = $this->input->post("tujuan_berangkat");
         $daerah_asal = $this->input->post("daerah_asal");
         $plb_tujuan = $this->input->post("plb_tujuan");
@@ -571,7 +504,8 @@ Class User extends CI_Controller {
         $es = $this->input->post("es");
         $air = $this->input->post("air");
         $bensin = $this->input->post("bensin");
-        $makanan = $this->input->post("makanan");
+        $beras = $this->input->post("beras");
+        $lainnya_rp = $this->input->post("lainnya_rp");
         $oli = $this->input->post("oli");
         $garam = $this->input->post("garam");
         $umpan = $this->input->post("umpan");
@@ -581,6 +515,7 @@ Class User extends CI_Controller {
 			"tanggal_out" => $tanggal_out,
             "waktu_out" => $waktu_out,
             "no_SPB" => $no_SPB,
+            "no_STBLKK" => $no_STBLKK,
             "tujuan_berangkat" => $tujuan_berangkat,
             "daerah_asal" => $daerah_asal,
             "plb_tujuan" => $plb_tujuan,
@@ -591,7 +526,8 @@ Class User extends CI_Controller {
             "es" => $es,
             "air" => $air,
             "bensin" => $bensin,
-            "makanan" => $makanan,
+            "beras" => $beras,
+            "lainnya_rp" => $lainnya_rp,
             "oli" => $oli,
             "garam" => $garam,
             "umpan" => $umpan,
@@ -678,20 +614,19 @@ Class User extends CI_Controller {
     public function aksi_editdatain()
 	{
         $id_kapal = $this->input->post("id_kapal");
-        $id_out = $this->input->post("id_out");
         $id_in = $this->input->post("id_in");
 		$tanggal_in = $this->input->post("tanggal_in");
         $waktu_in = $this->input->post("waktu_in");
+        $spb_asal = $this->input->post("spb_asal");
         $lokasi_in = $this->input->post("lokasi_in");
-        $jumlah_hari_trip = $this->input->post("jumlah_hari_trip");
         $kegiatan = $this->input->post("kegiatan");
         $lainnya = $this->input->post("lainnya");
 
 		$data = [
 			"tanggal_in" => $tanggal_in,
             "waktu_in" => $waktu_in,
+            "spb_asal" => $spb_asal,
             "lokasi_in" => $lokasi_in,
-            "jumlah_hari_trip" => $jumlah_hari_trip,
             "kegiatan" => $kegiatan,
             "lainnya" => $lainnya,
 		];
@@ -720,9 +655,11 @@ Class User extends CI_Controller {
     {
         
         $id_kapal = $this->input->post("id_kapal");
+        $id_in = $this->input->post("id_in");
 		$tanggal_out = $this->input->post("tanggal_out");
         $waktu_out = $this->input->post("waktu_out");
         $no_SPB = $this->input->post("no_SPB");
+        $no_STBLKK = $this->input->post("no_STBLKK");
         $tujuan_berangkat = $this->input->post("tujuan_berangkat");
         $daerah_asal = $this->input->post("daerah_asal");
         $plb_tujuan = $this->input->post("plb_tujuan");
@@ -733,7 +670,8 @@ Class User extends CI_Controller {
         $es = $this->input->post("es");
         $air = $this->input->post("air");
         $bensin = $this->input->post("bensin");
-        $makanan = $this->input->post("makanan");
+        $beras = $this->input->post("beras");
+        $lainnya_rp = $this->input->post("lainnya_rp");
         $oli = $this->input->post("oli");
         $garam = $this->input->post("garam");
         $umpan = $this->input->post("umpan");
@@ -741,9 +679,11 @@ Class User extends CI_Controller {
 
 		$data = array(
             "id_kapal" => $id_kapal,
+            "id_in" => $id_in,
 			"tanggal_out" => $tanggal_out,
             "waktu_out" => $waktu_out,
             "no_SPB" => $no_SPB,
+            "no_STBLKK" => $no_STBLKK,
             "tujuan_berangkat" => $tujuan_berangkat,
             "daerah_asal" => $daerah_asal,
             "plb_tujuan" => $plb_tujuan,
@@ -754,7 +694,8 @@ Class User extends CI_Controller {
             "es" => $es,
             "air" => $air,
             "bensin" => $bensin,
-            "makanan" => $makanan,
+            "beras" => $beras,
+            "lainnya_rp" => $lainnya_rp,
             "oli" => $oli,
             "garam" => $garam,
             "umpan" => $umpan,
@@ -762,6 +703,14 @@ Class User extends CI_Controller {
         );
 
         $this->Keberangkatan_m->input($data,'keberangkatan');
+
+        $id_in = $this->input->post("id_in");
+	    $status_keberangkatan = $this->input->post("status_keberangkatan");
+
+	    $data2['status_keberangkatan']= $status_keberangkatan;
+
+        $this->Kedatangan_m->update_status($data2, $id_in);
+
         redirect('keberangkatan');
 	}
 
@@ -769,51 +718,42 @@ Class User extends CI_Controller {
     {
 
         $id_kapal = $this->input->post("id_kapal");
-        $id_out = $this->input->post("id_out");
 		$tanggal_in = $this->input->post("tanggal_in");
         $waktu_in = $this->input->post("waktu_in");
+        $spb_asal = $this->input->post("spb_asal");
         $lokasi_in = $this->input->post("lokasi_in");
-        $jumlah_hari_trip = $this->input->post("jumlah_hari_trip");
         $kegiatan = $this->input->post("kegiatan");
         $lainnya = $this->input->post("lainnya");
 
 		$data = array(
             "id_kapal" => $id_kapal,
-            "id_out" => $id_out,
 			"tanggal_in" => $tanggal_in,
             "waktu_in" => $waktu_in,
+            "spb_asal" => $spb_asal,
             "lokasi_in" => $lokasi_in,
-            "jumlah_hari_trip" => $jumlah_hari_trip,
             "kegiatan" => $kegiatan,
             "lainnya" => $lainnya,
         );
 
         $this->Kedatangan_m->input($data,'kedatangan');
 
-        $id_out = $this->input->post("id_out");
-		$status = $this->input->post("status");
-
-		$data2['status']= $status;
-
-        $this->Kedatangan_m->update_status($data2, $id_out);
-
         $this->session->set_flashdata('ambil',$kegiatan);
          
         $user = $this->session->flashdata('ambil');
         if($user=='Bongkar Ikan')
         {
-            redirect('inputikan/'.$id_out);
+            redirect('inputikan/'.$id_kapal);
         }
         else
         {
-            redirect('datain');
+            redirect(base_url('datain'));
         }
 	}
 
     public function insert_ikan() 
     {
         $id_kapal = $this->input->post('id_kapal');
-        $id_out = $this->input->post('id_out');
+        $id_in = $this->input->post('id_in');
         $jenis_ikan = $this->input->post('jenis_ikan[]');
         $volume_timbang = $this->input->post('volume_timbang[]');
         $volume_estimasi = $this->input->post('volume_estimasi[]');
@@ -828,7 +768,7 @@ Class User extends CI_Controller {
         foreach($jenis_ikan as $j){
           array_push($data, array(
             'id_kapal'=> $id_kapal,
-            'id_out'=> $id_out,
+            'id_in'=> $id_in,
             'jenis_ikan'=> $j,
             'volume_timbang'=>$volume_timbang[$index],
             'volume_estimasi'=>$volume_estimasi[$index],
@@ -842,19 +782,19 @@ Class User extends CI_Controller {
         redirect('kedatangan');
 	}
 
-    public function inputikan($id_out) 
+    public function inputikan($id_kapal) 
     {
-        $data['berangkat'] = $this->Kedatangan_m->getById_out($id_out);
+        $data['berangkat'] = $this->Kedatangan_m->getInputIkan($id_kapal);
         $this->load->view('fitur/inputikan', $data);
     }
 
-    public function hasil_tangkap($id_out) 
+    public function hasil_tangkap($id_in) 
     {
         // echo "<pre>";
         // print_r($id_out);
         // echo "</pre>";
-        $data['kapal'] = $this->Kedatangan_m->get_namakapal($id_out);
-        $data['hasil'] = $this->Kedatangan_m->get_hasil($id_out);
+        $data['kapal'] = $this->Kedatangan_m->get_namakapal($id_in);
+        $data['hasil'] = $this->Kedatangan_m->get_hasil($id_in);
 
         if(isset($data['kapal'])){
             $this->load->view('fitur/hasil_tangkap', $data);
@@ -865,7 +805,7 @@ Class User extends CI_Controller {
                 alert('Tidak Ada Data Hasil Tangkapan');
                 if (confirm('Masukkan Hasil Tangkapan?')) {
                     // Save it!
-                    document.location.href = '../tambah_ikan/$id_out';
+                    document.location.href = '../tambah_ikan/$id_in';
                 } else {
                     // Do nothing!
                     window.history.go(-1);
@@ -942,32 +882,37 @@ Class User extends CI_Controller {
 	}
 
     public function hapus_dataout($id_out)
-	{
-		if($this->Keberangkatan_m->delete($id_out) != 1)
+    {   
+        $id_in = $this->input->post("id_in");
+        $status_keberangkatan = $this->input->post("status_keberangkatan");
+
+        $data2 = [
+            "status_keberangkatan" => $status_keberangkatan,
+            ];
+
+        $this->Kedatangan_m->update_status($data2, $id_in);
+
+		if($this->Kedatangan_m->delete($id_out) != 1)
 		{
-            echo"
-            <script>
-                alert('Data gagal dihapus');
-				document.location.href = '../dataout';
-            </script>";
-        }
-        echo"
-        <script>
-            alert('Data berhasil dihapus');
-			document.location.href = '../dataout';
-        </script>";
+		    echo"
+		    <script>
+			    alert('Data gagal dihapus');
+					window.history.go(-1);
+		    </script>";
+		}
+		else {
+		    $this->Kedatangan_m->delete_dataout($id_out);
+		    echo"
+		    <script>
+		        alert('Data berhasil dihapus');
+				window.history.go(-1);
+		    </script>";
+		}
+        
 	}
 
     public function hapus_datain($id_in)
 	{   
-        $id_out = $this->input->post("id_out");
-        $status = $this->input->post("status");
-
-        $data2 = [
-            "status" => $status,
-            ];
-
-        $this->Kedatangan_m->update_status($data2, $id_out);
 
 		if($this->Kedatangan_m->delete($id_in) != 1)
 		{
@@ -978,7 +923,7 @@ Class User extends CI_Controller {
             </script>";
         }
         else {
-            $this->Kedatangan_m->delete2($id_out);
+            $this->Kedatangan_m->delete2($id_in);
             echo"
             <script>
             alert('Data berhasil dihapus');
@@ -988,7 +933,7 @@ Class User extends CI_Controller {
         
 	}
 
-    public function delete_dataout2($id_out2)
+    public function delete_dataout2($id_out2) //apa ini
 	{
 		if($this->Keberangkatan_m->delete2($id_out2) != 1)
 		{
@@ -1070,16 +1015,16 @@ Class User extends CI_Controller {
         </script>";
 	}
 
-    public function tambah_ikan($id_out) 
+    public function tambah_ikan($id_in) 
     {
-        $data['hasil'] = $this->Kedatangan_m->getById_out($id_out);
+        $data['hasil'] = $this->Kedatangan_m->getById_inIkan($id_in);
         $this->load->view('user/tambah_ikan', $data);
     }
 
     public function insert_ikan2() 
     {
         $id_kapal = $this->input->post('id_kapal');
-        $id_out = $this->input->post('id_out');
+        $id_in = $this->input->post('id_in');
         $jenis_ikan = $this->input->post('jenis_ikan[]');
         $volume_timbang = $this->input->post('volume_timbang[]');
         $volume_estimasi = $this->input->post('volume_estimasi[]');
@@ -1094,7 +1039,7 @@ Class User extends CI_Controller {
         foreach($jenis_ikan as $j){
           array_push($data, array(
             'id_kapal'=> $id_kapal,
-            'id_out'=> $id_out,
+            'id_in'=> $id_in,
             'jenis_ikan'=> $j,
             'volume_timbang'=>$volume_timbang[$index],
             'volume_estimasi'=>$volume_estimasi[$index],
@@ -1105,7 +1050,7 @@ Class User extends CI_Controller {
         } // end foreach
            
         $this->db->insert_batch('hasil_tangkap', $data); //('nama table', 'variabel')
-        redirect('hasil_tangkap/'.$id_out);
+        redirect('hasil_tangkap/'.$id_in);
 	}
 
     public function excel() 
@@ -1131,7 +1076,6 @@ Class User extends CI_Controller {
         $object->getActiveSheet()->setCellValue('F1', 'Daerah Asal');
         $object->getActiveSheet()->setCellValue('G1', 'Tanggal Berangkat');
         $object->getActiveSheet()->setCellValue('H1', 'Tanggal Bongkar');
-        $object->getActiveSheet()->setCellValue('I1', 'Lama Melaut (Hari)');
         $object->getActiveSheet()->setCellValue('J1', 'Status Kapal');
         $object->getActiveSheet()->setCellValue('K1', 'Jenis Kapal');
         $object->getActiveSheet()->setCellValue('L1', 'GT');
@@ -1157,9 +1101,8 @@ Class User extends CI_Controller {
             $object->getActiveSheet()->setCellValue('F'.$baris, $export->daerah_asal);
             $object->getActiveSheet()->setCellValue('G'.$baris, $export->tanggal_out);
             $object->getActiveSheet()->setCellValue('H'.$baris, $export->tanggal_in);
-            $object->getActiveSheet()->setCellValue('I'.$baris, $export->jumlah_hari_trip);
-            $object->getActiveSheet()->setCellValue('J'.$baris, $export->status_kapal);
-            $object->getActiveSheet()->setCellValue('K'.$baris, $export->jenis_kapal);
+            $object->getActiveSheet()->setCellValue('J'.$baris, $export->jenis_kapal);
+            $object->getActiveSheet()->setCellValue('K'.$baris, $export->status_mesin_kapal);
             $object->getActiveSheet()->setCellValue('L'.$baris, $export->GT);
             $object->getActiveSheet()->setCellValue('M'.$baris, $export->kelompok_gt);
             $object->getActiveSheet()->setCellValue('N'.$baris, $export->panjang_kapal);
@@ -1195,7 +1138,6 @@ Class User extends CI_Controller {
         $tanggalakhir_out = $this->input->post("tanggalakhir_out");
 
         $data['datafilter'] = $this->Kedatangan_m->getdataproduksi2($tanggalawal_out, $tanggalakhir_out)->result();
-        // $data['export'] = $this->Kedatangan_m->getdataproduksi2()->result();
 
         require(APPPATH. 'PHPExcel-1.8/Classes/PHPExcel.php');
         require(APPPATH. 'PHPExcel-1.8/Classes/PHPExcel/Writer/Excel2007.php');
@@ -1216,7 +1158,6 @@ Class User extends CI_Controller {
         $object->getActiveSheet()->setCellValue('F1', 'Daerah Asal');
         $object->getActiveSheet()->setCellValue('G1', 'Tanggal Berangkat');
         $object->getActiveSheet()->setCellValue('H1', 'Tanggal Bongkar');
-        $object->getActiveSheet()->setCellValue('I1', 'Lama Melaut (Hari)');
         $object->getActiveSheet()->setCellValue('J1', 'Status Kapal');
         $object->getActiveSheet()->setCellValue('K1', 'Jenis Kapal');
         $object->getActiveSheet()->setCellValue('L1', 'GT');
@@ -1242,9 +1183,8 @@ Class User extends CI_Controller {
             $object->getActiveSheet()->setCellValue('F'.$baris, $export->daerah_asal);
             $object->getActiveSheet()->setCellValue('G'.$baris, $export->tanggal_out);
             $object->getActiveSheet()->setCellValue('H'.$baris, $export->tanggal_in);
-            $object->getActiveSheet()->setCellValue('I'.$baris, $export->jumlah_hari_trip);
-            $object->getActiveSheet()->setCellValue('J'.$baris, $export->status_kapal);
-            $object->getActiveSheet()->setCellValue('K'.$baris, $export->jenis_kapal);
+            $object->getActiveSheet()->setCellValue('J'.$baris, $export->jenis_kapal);
+            $object->getActiveSheet()->setCellValue('K'.$baris, $export->status_mesin_kapal);
             $object->getActiveSheet()->setCellValue('L'.$baris, $export->GT);
             $object->getActiveSheet()->setCellValue('M'.$baris, $export->kelompok_gt);
             $object->getActiveSheet()->setCellValue('N'.$baris, $export->panjang_kapal);
@@ -1389,10 +1329,12 @@ Class User extends CI_Controller {
         }
     
         // All records count
-        $allcount = $this->Kapal_Model->getrecordCount($search_text);
+        $allcount = $this->Kedatangan_m->getrecordCountkedatangan($search_text);
+
+        // var_dump($allcount); die;
 
         // Get records
-        $users_record = $this->Kapal_Model->getData($rowno,$rowperpage,$search_text);
+        $users_record = $this->Kedatangan_m->getDataSearchkedatangan($rowno,$rowperpage,$search_text);
     
         // Pagination Configuration
         $config['base_url'] = base_url('user/search_keberangkatan');
@@ -1466,10 +1408,10 @@ Class User extends CI_Controller {
         }
     
         // All records count
-        $allcount = $this->Kapal_Model->getrecordCountdataout($search_text);
+        $allcount = $this->Keberangkatan_m->getrecordJumlahdataout($search_text);
 
         // Get records
-        $users_record = $this->Kapal_Model->getDataSearch($rowno,$rowperpage,$search_text);
+        $users_record = $this->Keberangkatan_m->getDataSearch($rowno,$rowperpage,$search_text);
     
         // Pagination Configuration
         $config['base_url'] = base_url('user/search_dataout');
@@ -1734,8 +1676,8 @@ Class User extends CI_Controller {
             $object->getActiveSheet()->setCellValue('J'.$baris, $export->alat_tangkap);
             $object->getActiveSheet()->setCellValue('J'.$baris, $export->alat_tangkap2);
             $object->getActiveSheet()->setCellValue('K'.$baris, $export->alat_bantu_tangkap);
-            $object->getActiveSheet()->setCellValue('L'.$baris, $export->jenis_kapal);
-            $object->getActiveSheet()->setCellValue('M'.$baris, $export->status_kapal);
+            $object->getActiveSheet()->setCellValue('L'.$baris, $export->status_mesin_kapal);
+            $object->getActiveSheet()->setCellValue('M'.$baris, $export->jenis_kapal);
             $object->getActiveSheet()->setCellValue('N'.$baris, $export->mesin_utama);
             $object->getActiveSheet()->setCellValue('O'.$baris, $export->tanda_selar);
             $object->getActiveSheet()->setCellValue('P'.$baris, $export->jenis_izin);

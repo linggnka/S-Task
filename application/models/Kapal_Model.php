@@ -58,33 +58,6 @@ class Kapal_Model extends CI_Model {
     return $this->db->get()->result_array();
   }
 
-    // public function search4($key) //this
-    // {
-    //     $this->db->select('*');
-    //     $this->db->from('kedatangan');
-    //     $this->db->join('kapal', 'kapal.id_kapal = kedatangan.id_kapal');
-    //     $this->db->join('keberangkatan', 'keberangkatan.id_out = kedatangan.id_out');
-    //     $this->db->like('nama_kapal', $key);
-    //     $this->db->or_like('GT', $key);
-    //     $this->db->or_like('nama_pemilik', $key);
-    //     $this->db->or_like('tanggal_out', $key);
-    //     $this->db->or_like('tanggal_in', $key);
-
-    //     return $this->db->get()->result_array();
-    // }
-
-    // public function search5($key) //this
-    // {
-    //     $this->db->select('*');
-    //     $this->db->from('hasil_tangkap');
-    //     $this->db->join('kapal', 'kapal.id_kapal = hasil_tangkap.id_kapal');
-    //     $this->db->join('keberangkatan', 'keberangkatan.id_out = hasil_tangkap.id_out');
-    //     $this->db->join('kedatangan', 'keberangkatan.id_out = kedatangan.id_out');
-    //     $this->db->like('nama_kapal', $key);
-
-    //     return $this->db->get()->result_array();
-    // }
-
   public function datakapal_getkelompokgt() 
   {
     return $this->db->query("SELECT DISTINCT kelompok_gt FROM kapal ORDER BY kelompok_gt DESC")->result();
@@ -134,18 +107,6 @@ class Kapal_Model extends CI_Model {
     return $this->db->get();
   }
 
-  function getKapal_aktifjoin($limit, $start)
-  {         
-    $this->db->select('*');
-    $this->db->from('keberangkatan');
-    $this->db->join('kapal', 'kapal.id_kapal = keberangkatan.id_kapal');
-    $this->db->where('kondisi', 'Aktif');
-    $this->db->order_by("nama_kapal", "ASC");
-    $this->db->limit($limit, $start);
-        
-    return $this->db->get();
-  }
-
   public function search2($key, $limit, $start) //this
   {
     $this->db->select('*');
@@ -175,11 +136,6 @@ class Kapal_Model extends CI_Model {
   function countallKapalnonaktif()
   { 
     return $this->db->query("SELECT * FROM kapal WHERE kondisi='Non Aktif'")->num_rows();
-  }
-
-  function countallKapalaktifjoin()
-  {   
-    return $this->db->query("SELECT * FROM keberangkatan JOIN kapal ON keberangkatan.id_kapal = kapal.id_kapal WHERE kapal.kondisi='Aktif'")->num_rows();
   }
 
   function countallKapalsearch($key)
@@ -233,7 +189,6 @@ class Kapal_Model extends CI_Model {
 
     if($key != ''){
       $this->db->like('nama_kapal', $key);
-    //   $this->db->or_like('content', $key);
     }
 
     $this->db->limit($rowperpage, $rowno); 
@@ -279,23 +234,6 @@ class Kapal_Model extends CI_Model {
     return $result[0]['allcount'];
   }
 
-  public function getrecordCountdataout($key = '') 
-  {
-    $this->db->select('count(*) as allcount');
-    $this->db->from('keberangkatan');
-    $this->db->join('kapal', 'kapal.id_kapal = keberangkatan.id_kapal');
- 
-    if($key != ''){
-      $this->db->like('nama_kapal', $key);
-    //$this->db->or_like('content', $search);
-    }
-
-    $query = $this->db->get();
-    $result = $query->result_array();
- 
-    return $result[0]['allcount'];
-  }
-
   // Filter Kapal
   public function getDataGT($rowno,$rowperpage,$filter_text="") 
   { 
@@ -328,45 +266,5 @@ class Kapal_Model extends CI_Model {
  
     return $result[0]['allcount'];
   } 
-
-  // function getAllKapal_nonaktif()
-  // { 
-  //   return $this->db->query("SELECT * FROM kapal WHERE kondisi='Non Aktif' ORDER BY nama_kapal ASC");
-  // }
-
-  // public function getDataSearchdatain($rowno,$rowperpage,$key="") {
- 
-  //   $this->db->select('*');
-  //   $this->db->from('kapal');
-  //   $this->db->join('keberangkatan', 'keberangkatan.id_kapal = kapal.id_kapal');
-  //   $this->db->order_by("nama_kapal", "ASC");
-
-  //   if($key != ''){
-  //     $this->db->like('nama_kapal', $key);
-  //   //   $this->db->or_like('content', $key);
-  //   }
-
-  //   $this->db->limit($rowperpage, $rowno); 
-  //   $query = $this->db->get();
- 
-  //   return $query->result_array();
-  // }
-
-  // // Select total records
-  // public function getrecordCountdatain($key = '') {
-
-  //   $this->db->select('count(*) as allcount');
-  //   $this->db->from('kapal');
- 
-  //   if($key != ''){
-  //     $this->db->like('nama_kapal', $key);
-  //   //$this->db->or_like('content', $search);
-  //   }
-
-  //   $query = $this->db->get();
-  //   $result = $query->result_array();
- 
-  //   return $result[0]['allcount'];
-  // }
 
 }

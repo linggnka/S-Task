@@ -169,7 +169,7 @@
 				<div class="col-12 mt-3">
 					<div class="card mb-4">
 						<div class="card-header pb-0 p-5">
-							<h6 class="mb-4">Catat Kedatangan Berdasarkan Data Keberangkatan</h6>
+							<h6 class="mb-4">Catat Data Kedatangan Kapal</h6>
 							<ul class="dropdown-menu px-2 py-3 ms-sm-n4 ms-n5" aria-labelledby="dropdownTable">
 								<li>
 									<a class="dropdown-item border-radius-md" href="<?= base_url(); ?>inputkolam2">Kolam 2</a>
@@ -211,25 +211,18 @@
 													<div class="d-flex">
 														<div class="d-flex flex-column">
 															<p class="mb-0 text-sm font-weight-bold"><?php echo $row['nama_kapal'] ?></p>
-															<span class="text-xs">
-																Tanggal Keberangkatan:<span class="text-dark ms-sm-2 font-weight-bold"><?php echo $row['tanggal_out'] ?><?php echo $row['waktu_out'] ?></span>
-															</span>
-															<a href="inputdatang/<?= $row['id_out'];?>" class="btn btn-link text-dark p-0 pt-2 mb-0 text-start">
-																<i class="fas fa-pencil-alt text-dark me-2" aria-hidden="true"></i>Catat Kedatangan
+															<a href="<?= base_url(); ?>inputdatang/<?= $row['id_kapal'];?>" class="btn btn-link text-dark p-0 pt-2 mb-0 text-start">
+																<i class="fas fa-pencil-alt text-dark me-2" aria-hidden="true"></i>
+																Catat Kedatangan
 															</a>
 														</div>
 													</div>
 												</td>
 												<td>
-													<p class="mb-0 text-sm font-weight-bold"><?php echo $row['nama_pemilik'] ?> GT</p>
+													<p class="mb-0 text-sm font-weight-bold"><?php echo $row['nama_pemilik'] ?></p>
 												</td>
 												<td class="">
 													<p class="mb-0 text-sm font-weight-bold"><?php echo $row['GT'] ?> GT</p>
-												</td>
-												<td class="align-middle text-center text-sm">
-													<span class="badge badge-sm bg-gradient-secondary"><?php echo $row['status'] ?> Melakukan
-														Kedatangan
-													</span>
 												</td>
 											</tr>
 											<?php endforeach; ?>
@@ -359,8 +352,8 @@
 										</div>
 										<div class="row">
 											<div class="col-sm-6 mb-3">
-												<label for="jenis_kapal" class="">Jenis Kapal</label>
-												<select class="form-select" name="jenis_kapal">
+												<label for="status_mesin_kapal" class="">Status Mesin Kapal</label>
+												<select class="form-select" name="status_mesin_kapal">
 													<option value="Motor Tempel">Motor Tempel</option>
 													<option value="Kapal Motor">Kapal Motor</option>
 												</select>
@@ -372,8 +365,8 @@
 												</div>
 												<input type="text" class="form-control" name="panjang_kapal" id="panjang_kapal" placeholder="">
 											</div>												<div class="col-sm-3 mb-3">
-												<label for="status_kapal" class="">Status Kapal</label>
-												<input type="text" class="form-control" name="status_kapal" id="status_kapal" placeholder="" required="">
+												<label for="jenis_kapal" class="">Jenis Kapal</label>
+												<input type="text" class="form-control" name="jenis_kapal" id="jenis_kapal" placeholder="" required="">
 											</div>
 										</div>
 										<div class="row ">
@@ -438,7 +431,6 @@
 	
 	<!-- Github buttons -->
 	<script async defer src="https://buttons.github.io/buttons.js"></script>
-	<!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
 	<script src="<?= base_url(); ?>assets/js/soft-ui-dashboard.min.js?v=1.0.3"></script>
 </body>
 

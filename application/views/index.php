@@ -104,7 +104,6 @@
 		<footer class="text-center p-4">
 			<a href="http://www.pipp.djpt.kkp.go.id/profil_pelabuhan/1174/informasi">Pelabuhan Perikanan Nusantara Palabuhanratu</a>
 		</footer>
-
 		<!-- Modal -->
 		<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModal" aria-hidden="true">
 			<div class="modal-dialog modal-dialog-centered">

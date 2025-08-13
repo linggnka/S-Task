@@ -170,12 +170,6 @@ Class Admin extends CI_Controller {
         $data['start']= $this->uri->segment(3);   
         $data['dataadmin'] = $this->User_Model->get_admin($config['per_page'], $data['start'])->result_array();
 
-        // $data = [
-		// 	"user" => $this->user,
-		// 	"usr" => $this->User_Model->findAllByUser($this->user->id_user),
-		// 	"error" => " "
-		// ];  
-        // $data['dataadmin'] = $this->User_Model->get_admin()->result_array();
         $this->load->view('admin/data_admin', $data);
     }
 
@@ -309,19 +303,6 @@ Class Admin extends CI_Controller {
         $this->load->view('admin/data_kapal_non', $data);
     }
 
-    // public function datakapal_admin2() 
-    // {
-    //     $data['datakapal'] = $this->Kapal_Model->getAllKapal_nonaktif()->result_array();
-    //     $this->load->view('admin/data_kapal_non', $data);
-    // }
-
-    // public function search_kapal() //this
-    // {
-    //     $key = $this->input->post('key');
-    //     $data['datakapal'] = $this->Kapal_Model->search($key);
-    //     $this->load->view('admin/search_kapal', $data);
-    // }
-
     //menampilkan halaman view edit kapal
     public function edit_kapal($id_kapal) 
     {
@@ -343,8 +324,8 @@ Class Admin extends CI_Controller {
         $waktu_daftar = $this->input->post("waktu_daftar");
         $nama_pemilik = $this->input->post("nama_pemilik");
         $no_hp_pemilik = $this->input->post("no_hp_pemilik");
+        $status_mesin_kapal = $this->input->post("status_mesin_kapal");
         $jenis_kapal = $this->input->post("jenis_kapal");
-        $status_kapal = $this->input->post("status_kapal");
         $panjang_kapal = $this->input->post("panjang_kapal");
         $mesin_utama = $this->input->post("mesin_utama");
         $tanda_selar = $this->input->post("tanda_selar");
@@ -360,8 +341,8 @@ Class Admin extends CI_Controller {
 			"waktu_daftar" => $waktu_daftar,
 			"nama_pemilik" => $nama_pemilik,
 			"no_hp_pemilik" => $no_hp_pemilik,
+            "status_mesin_kapal" => $status_mesin_kapal,
             "jenis_kapal" => $jenis_kapal,
-            "status_kapal" => $status_kapal,
             "panjang_kapal" => $panjang_kapal,
             "mesin_utama" => $mesin_utama,
             "tanda_selar" => $tanda_selar,
@@ -395,13 +376,13 @@ Class Admin extends CI_Controller {
 		{
             echo"
             <script>
-                alert('Pesanan gagal dihapus');
+                alert('Data gagal dihapus');
 				window.history.go(-1);
             </script>";
         }
         echo"
         <script>
-            alert('Pesanan berhasil dihapus');
+            alert('Data berhasil dihapus');
 			window.history.go(-1);
         </script>";
 	}
